@@ -169,7 +169,7 @@ class SettingsTab extends StatelessWidget {
               onChanged: (newValue) async {
                 await onChanged(newValue);
               },
-              activeColor: Colors.blue,
+              activeThumbColor: Colors.blue,
             ),
           ],
         ),

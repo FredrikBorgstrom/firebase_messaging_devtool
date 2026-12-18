@@ -1,7 +1,6 @@
-import 'package:flutter_test/flutter_test.dart';
-
 // Direct import since we don't have a package name
-import '../lib/main.dart';
+import 'package:firebase_messaging_devtool_example/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('Example app smoke test', (WidgetTester tester) async {

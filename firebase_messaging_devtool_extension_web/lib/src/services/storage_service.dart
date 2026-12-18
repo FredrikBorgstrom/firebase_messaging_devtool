@@ -10,17 +10,11 @@ class StorageService {
   static Future<Map<String, bool>> loadSettings() async {
     try {
       // Only load showNewestOnTop
-      final showNewestOnTopStr = web.window.localStorage.getItem(
-        showNewestOnTopKey,
-      );
+      final showNewestOnTopStr = web.window.localStorage.getItem(showNewestOnTopKey);
       // Load the new clearOnReload setting
-      final clearOnReloadStr = web.window.localStorage.getItem(
-        clearOnReloadKey,
-      );
+      final clearOnReloadStr = web.window.localStorage.getItem(clearOnReloadKey);
       // Load hideNullValues setting
-      final hideNullValuesStr = web.window.localStorage.getItem(
-        hideNullValuesKey,
-      );
+      final hideNullValuesStr = web.window.localStorage.getItem(hideNullValuesKey);
 
       final showNewestOnTop = showNewestOnTopStr == 'true';
       // Default clearOnReload to true if not found or invalid
@@ -33,7 +27,7 @@ class StorageService {
         'clearOnReload': clearOnReload, // Return the setting
         'hideNullValues': hideNullValues, // Return the setting
       };
-    } catch (e, stackTrace) {
+    } catch (e) {
       // Return defaults
       return {
         'showNewestOnTop': false,
@@ -50,20 +44,11 @@ class StorageService {
     required bool hideNullValues, // Add parameter
   }) async {
     try {
-      web.window.localStorage.setItem(
-        showNewestOnTopKey,
-        showNewestOnTop.toString(),
-      );
+      web.window.localStorage.setItem(showNewestOnTopKey, showNewestOnTop.toString());
       // Save the new clearOnReload setting
-      web.window.localStorage.setItem(
-        clearOnReloadKey,
-        clearOnReload.toString(),
-      );
+      web.window.localStorage.setItem(clearOnReloadKey, clearOnReload.toString());
       // Save the hideNullValues setting
-      web.window.localStorage.setItem(
-        hideNullValuesKey,
-        hideNullValues.toString(),
-      );
-    } catch (e, stackTrace) {}
+      web.window.localStorage.setItem(hideNullValuesKey, hideNullValues.toString());
+    } catch (e) {}
   }
 }

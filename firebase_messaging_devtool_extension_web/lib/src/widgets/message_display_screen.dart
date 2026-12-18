@@ -80,7 +80,7 @@ class _MessageDisplayScreenState extends State<MessageDisplayScreen>
           _hideNullValues = settings['hideNullValues'] ?? false; // Load setting
         });
       }
-    } catch (e, stackTrace) {
+    } catch (e) {
       if (mounted) {
         setState(() {
           // Ensure defaults are set on error
@@ -130,7 +130,7 @@ class _MessageDisplayScreenState extends State<MessageDisplayScreen>
         // If clearOnReload is false, accept messages immediately
         _acceptingMessages = true;
       }
-    } catch (e, stackTrace) {}
+    } catch (e) {}
   }
 
   void _handleMessageEvent(Event event) {
@@ -140,7 +140,7 @@ class _MessageDisplayScreenState extends State<MessageDisplayScreen>
     }
 
     try {
-      final data = event.extensionData?.data as Map<String, dynamic>?;
+      final data = event.extensionData?.data;
       if (data == null) {
         return;
       }
@@ -161,7 +161,7 @@ class _MessageDisplayScreenState extends State<MessageDisplayScreen>
           _messages.add(message);
         }
       });
-    } catch (e, stackTrace) {}
+    } catch (e) {}
   }
 
   // Simplified clear: only clears the in-memory list
@@ -172,7 +172,7 @@ class _MessageDisplayScreenState extends State<MessageDisplayScreen>
           _messages = [];
         });
       }
-    } catch (e, stackTrace) {
+    } catch (e) {
       print('[MessageDisplayScreen] Error clearing in-memory messages: $e');
     }
   }

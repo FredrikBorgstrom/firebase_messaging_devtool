@@ -30,11 +30,11 @@ void main() async {
   await FirebaseMessaging.instance.requestPermission();
 
   // Get device information
-  final deviceId = const String.fromEnvironment(
+  const deviceId = String.fromEnvironment(
     'FLUTTER_DEVICE_ID',
     defaultValue: 'unknown',
   );
-  final deviceName = const String.fromEnvironment(
+  const deviceName = String.fromEnvironment(
     'FLUTTER_DEVICE_NAME',
     defaultValue: 'Unknown Device',
   );
@@ -124,7 +124,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 child: SelectableText(
                   _token ?? 'Loading token...',
-                  style: TextStyle(fontSize: 12),
+                  style: const TextStyle(fontSize: 12),
                 ),
               ),
               const SizedBox(height: 24),

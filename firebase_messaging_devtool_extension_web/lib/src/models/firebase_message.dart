@@ -74,7 +74,7 @@ class FirebaseMessage {
         metadata: metadata,
         originalJson: json,
       );
-    } catch (e, stackTrace) {
+    } catch (e) {
       // Return a fallback message if parsing fails
       return FirebaseMessage(
         messageId: 'error_parsing',
@@ -96,9 +96,7 @@ Map<String, dynamic> convertToJsonEncodable(Map<dynamic, dynamic> originalMap) {
     if (value == null || value is String || value is num || value is bool) {
       newMap[stringKey] = value;
     } else if (value is Map) {
-      newMap[stringKey] = convertToJsonEncodable(
-        value,
-      ); // Recurse for nested maps
+      newMap[stringKey] = convertToJsonEncodable(value); // Recurse for nested maps
     } else if (value is List) {
       newMap[stringKey] = convertListToJsonEncodable(value); // Handle lists
     } else {
@@ -117,9 +115,7 @@ List<dynamic> convertListToJsonEncodable(List<dynamic> originalList) {
     } else if (item is Map) {
       newList.add(convertToJsonEncodable(item)); // Recurse for maps in lists
     } else if (item is List) {
-      newList.add(
-        convertListToJsonEncodable(item),
-      ); // Recurse for lists in lists
+      newList.add(convertListToJsonEncodable(item)); // Recurse for lists in lists
     } else {
       newList.add(item.toString()); // Convert other types to string
     }
